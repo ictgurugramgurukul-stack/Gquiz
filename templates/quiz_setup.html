@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% from "_icons.html" import sun_mark, icon_logout, icon_users, icon_cap %}
+{% block title %}Edit Quiz — Gurukul Quiz{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/">{{ sun_mark() }} Gurukul Quiz</a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="/admin">&larr; Dashboard</a>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">{{ icon_logout() }} Sign out</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="dashboard-shell" data-quiz-id="{{ quiz_id }}">
+    <div id="gate"><div class="center-loader"><div class="big-spinner"></div></div></div>
+
+    <div id="content" style="display:none">
+      <div class="dashboard-head">
+        <div>
+          <span class="eyebrow">Edit quiz</span>
+          <h1 id="quiz-title-heading">&nbsp;</h1>
+        </div>
+        <a class="btn btn-primary" style="width:auto" id="host-link" href="#">Go to host screen</a>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon maroon">{{ icon_cap() }}</div>
+          <div>
+            <p class="panel-title">Quiz name</p>
+            <p class="panel-sub">Shown on the dashboard and the host screen.</p>
+          </div>
+        </div>
+        <form id="name-form" class="two-col">
+          <div class="field" style="grid-column: 1 / -1">
+            <label for="quiz-name-input">Quiz name</label>
+            <input id="quiz-name-input" type="text" />
+          </div>
+          <div style="grid-column: 1 / -1">
+            <button type="submit" class="btn btn-primary" style="width:auto" id="save-name-btn">Save name</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon teal">{{ icon_users() }}</div>
+          <div>
+            <p class="panel-title">Teams</p>
+            <p class="panel-sub">Rename each team playing this quiz.</p>
+          </div>
+        </div>
+        <div id="teams-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon maroon">{{ icon_cap() }}</div>
+          <div>
+            <p class="panel-title">Questions</p>
+            <p class="panel-sub">
+              Fill in each question, an optional answer/notes for yourself, and how many
+              points it's worth. These are shown one at a time on the host screen.
+            </p>
+          </div>
+        </div>
+        <div id="questions-list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz_setup.js') }}"></script>
+{% endblock %}

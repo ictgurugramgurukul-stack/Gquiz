@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_shield %}
+{% block title %}Admin Login — Gurukul Quiz{% endblock %}
+{% block body %}
+{% include "_header.html" %}
+<main class="center-stage">
+  <div class="card" id="loading-card">
+    <div class="center-loader" style="min-height:120px"><div class="big-spinner"></div></div>
+  </div>
+
+  <div class="card" id="auth-card" style="display:none">
+    <div class="kolam-strip"></div>
+    <div class="card-head">
+      <div class="card-badge">{{ icon_shield() }}</div>
+      <h1 id="card-title">Teacher / Admin login</h1>
+      <p id="card-sub">Sign in with your school admin email and password.</p>
+    </div>
+    <form id="auth-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+      </div>
+      <div class="field" id="confirm-field" style="display:none">
+        <label for="confirm-password">Confirm password</label>
+        <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" />
+      </div>
+      <button type="submit" class="btn btn-primary" id="submit-btn">Sign in</button>
+      <p class="helper-link">
+        Looking for the student login? <a href="/student-login">Go there</a>
+      </p>
+    </form>
+  </div>
+</main>
+{% include "_footer.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin_login.js') }}"></script>
+{% endblock %}

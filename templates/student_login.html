@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon_lock, icon_cap, icon_eye %}
+{% block title %}Student Login — Gurukul Quiz{% endblock %}
+{% block body %}
+{% include "_header.html" %}
+<main class="center-stage">
+  <div class="card" id="step1">
+    <div class="kolam-strip"></div>
+    <div class="card-head">
+      <div class="card-badge">{{ icon_lock() }}</div>
+      <h1>Student login</h1>
+      <p>Use the shared school login given by your teacher.</p>
+    </div>
+    <form id="login-form">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="username" value="{{ student_email }}" required />
+      </div>
+      <div class="field with-toggle">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Ask your class teacher" required />
+        <button type="button" class="toggle-visibility" id="toggle-pw" aria-label="Show password">{{ icon_eye() }}</button>
+      </div>
+      <button type="submit" class="btn btn-primary" id="login-btn">Continue</button>
+    </form>
+  </div>
+
+  <div class="card" id="step2" style="display:none">
+    <div class="kolam-strip"></div>
+    <div class="card-head">
+      <div class="card-badge">{{ icon_cap() }}</div>
+      <h1>Tell us about you</h1>
+      <p>Your name appears on results and the leaderboard.</p>
+    </div>
+    <form id="profile-form">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" maxlength="80" placeholder="e.g. Dhruv Patel" required />
+      </div>
+      <div class="field">
+        <label>Class</label>
+        <div class="class-grid" id="class-grid">
+          <button type="button" class="class-pill" data-level="4">4</button>
+          <button type="button" class="class-pill" data-level="5">5</button>
+          <button type="button" class="class-pill" data-level="6">6</button>
+          <button type="button" class="class-pill" data-level="7">7</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Enter dashboard</button>
+    </form>
+  </div>
+</main>
+{% include "_footer.html" %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/student_login.js') }}"></script>
+{% endblock %}

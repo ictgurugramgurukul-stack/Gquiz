@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_icons.html" import hero_mark %}
+{% block title %}Gurukul Quiz — Online quizzes for Class 4 to 7{% endblock %}
+{% block body %}
+{% include "_header.html" %}
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-eyebrow">✦ One school, one shared login</span>
+        <h1>Practice, test and top your class — the Gurukul way.</h1>
+        <p class="lede">
+          Chapter-wise quizzes for Class 4 to Class 7, a shared student login the whole
+          school uses, and a private admin panel for teachers to keep it running.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" style="width:auto" href="/student-login">Start a quiz</a>
+          <a class="btn btn-outline" href="/admin-login" style="background:transparent;color:#fbf1e2;border-color:rgba(251,241,226,0.4)">Teacher panel</a>
+        </div>
+      </div>
+      {{ hero_mark() }}
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>Two accounts, kept simple</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        </div>
+        <h3>Student universal account</h3>
+        <p>One shared email and password for every student. They sign in once, add their name and class, and start.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        </div>
+        <h3>Private admin account</h3>
+        <p>The first person to open the admin panel sets up the one teacher account, secured with a hashed password.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        </div>
+        <h3>Change the shared password anytime</h3>
+        <p>From the admin panel, update the student login's password whenever the school needs to.</p>
+      </div>
+    </div>
+  </section>
+</main>
+{% include "_footer.html" %}
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_icons.html" import sun_mark, icon_logout %}
+{% block title %}Host Quiz — Gurukul Quiz{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/">{{ sun_mark() }} Gurukul Quiz</a>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" id="edit-link" href="#">&larr; Edit quiz</a>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">{{ icon_logout() }} Sign out</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="host-shell" data-quiz-id="{{ quiz_id }}">
+    <div id="gate"><div class="center-loader"><div class="big-spinner"></div></div></div>
+
+    <div id="content" style="display:none">
+      <div class="dashboard-head" style="justify-content:center; text-align:center">
+        <div>
+          <span class="eyebrow" id="quiz-name-eyebrow">&nbsp;</span>
+          <h1 id="quiz-status-heading">&nbsp;</h1>
+        </div>
+      </div>
+
+      <p class="host-progress" id="host-progress"></p>
+
+      <div class="host-question-card" id="question-card">
+        <p class="host-question-text" id="question-text">&nbsp;</p>
+        <p class="host-answer-text" id="answer-text" style="display:none"></p>
+        <button type="button" class="btn btn-outline btn-sm" id="reveal-btn">Reveal answer</button>
+      </div>
+
+      <div class="host-nav">
+        <button type="button" class="btn btn-outline" id="start-btn">Start quiz</button>
+        <button type="button" class="btn btn-outline" id="prev-btn" style="display:none">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" id="next-btn" style="width:auto; display:none">Next question &rarr;</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn">Reset quiz</button>
+      </div>
+
+      <div class="team-score-grid" id="team-score-grid"></div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/quiz_host.js') }}"></script>
+{% endblock %}

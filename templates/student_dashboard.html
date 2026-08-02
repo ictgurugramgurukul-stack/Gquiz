@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "_icons.html" import sun_mark, icon_logout %}
+{% block title %}Student Dashboard — Gurukul Quiz{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/">{{ sun_mark() }} Gurukul Quiz</a>
+    <button class="btn btn-ghost btn-sm" id="logout-btn">{{ icon_logout() }} Sign out</button>
+  </div>
+</header>
+<main>
+  <div class="dashboard-shell">
+    <div id="content">
+      <div class="center-loader"><div class="big-spinner"></div></div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>
+  const raw = localStorage.getItem("gurukul_student_session");
+  const content = document.getElementById("content");
+
+  if (!raw) {
+    window.location.href = "/student-login";
+  } else {
+    const session = JSON.parse(raw);
+    content.innerHTML = `
+      <div class="dashboard-head">
+        <div>
+          <span class="eyebrow">Welcome back</span>
+          <h1>${session.name}</h1>
+          <p>Class ${session.classLevel}</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon teal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+          </div>
+          <div>
+            <p class="panel-title">You're signed in</p>
+            <p class="panel-sub">This is a placeholder dashboard — quizzes, scores and leaderboards plug in here.</p>
+          </div>
+        </div>
+        <div class="pill-row">
+          <span class="pill">Class ${session.classLevel}</span>
+          <span class="pill">Session started ${new Date(session.startedAt).toLocaleTimeString()}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("logout-btn").addEventListener("click", () => {
+    localStorage.removeItem("gurukul_student_session");
+    window.location.href = "/student-login";
+  });
+</script>
+{% endblock %}

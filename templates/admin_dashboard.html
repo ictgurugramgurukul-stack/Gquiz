@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "_icons.html" import sun_mark, icon_logout, icon_users, icon_shield, icon_eye, icon_eye_off, icon_cap %}
+{% block title %}Admin Dashboard — Gurukul Quiz{% endblock %}
+{% block body %}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/">{{ sun_mark() }} Gurukul Quiz</a>
+    <button class="btn btn-ghost btn-sm" id="logout-btn">{{ icon_logout() }} Sign out</button>
+  </div>
+</header>
+<main>
+  <div class="dashboard-shell">
+    <div id="gate"><div class="center-loader"><div class="big-spinner"></div></div></div>
+
+    <div id="dashboard" style="display:none">
+      <div class="dashboard-head">
+        <div>
+          <span class="eyebrow">Admin dashboard</span>
+          <h1>Manage the school's accounts</h1>
+          <p id="signed-in-as"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon teal">{{ icon_users() }}</div>
+          <div>
+            <p class="panel-title">Student universal account</p>
+            <p class="panel-sub">
+              One shared login every student uses to start a quiz. Share the email and
+              password below with the school.
+            </p>
+          </div>
+        </div>
+        <div id="student-account-loading" class="center-loader" style="min-height:80px">
+          <div class="big-spinner"></div>
+        </div>
+        <form id="student-form" class="two-col" style="display:none">
+          <div class="field">
+            <label for="student-email">Student login email</label>
+            <input id="student-email" type="email" />
+          </div>
+          <div class="field with-toggle">
+            <label for="student-password">Student login password</label>
+            <input id="student-password" type="password" />
+            <button type="button" class="toggle-visibility" id="toggle-student-pw" aria-label="Show password">
+              {{ icon_eye() }}
+            </button>
+          </div>
+          <div style="grid-column: 1 / -1">
+            <button type="submit" class="btn btn-primary" style="width:auto" id="save-student-btn">
+              Save changes
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon maroon">{{ icon_cap() }}</div>
+          <div>
+            <p class="panel-title">Quizzes</p>
+            <p class="panel-sub">
+              Create a quiz, set how many teams are playing and how many questions it has,
+              then fill in the questions and run it live from the host screen.
+            </p>
+          </div>
+        </div>
+
+        <div id="quiz-list-loading" class="center-loader" style="min-height:80px">
+          <div class="big-spinner"></div>
+        </div>
+        <div id="quiz-list" class="quiz-list" style="display:none"></div>
+
+        <div id="new-quiz-area" style="margin-top:18px">
+          <button type="button" class="btn btn-outline" id="show-new-quiz-btn">+ New quiz</button>
+          <form id="new-quiz-form" class="three-col" style="display:none; margin-top:14px">
+            <div class="field">
+              <label for="quiz-name">Quiz name</label>
+              <input id="quiz-name" type="text" placeholder="e.g. Diwali General Knowledge" />
+            </div>
+            <div class="field">
+              <label for="quiz-teams">Number of teams</label>
+              <input id="quiz-teams" type="number" min="1" max="20" value="4" />
+            </div>
+            <div class="field">
+              <label for="quiz-questions">Number of questions</label>
+              <input id="quiz-questions" type="number" min="1" max="100" value="10" />
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; gap:10px">
+              <button type="submit" class="btn btn-primary" style="width:auto" id="create-quiz-btn">
+                Create quiz
+              </button>
+              <button type="button" class="btn btn-ghost" id="cancel-new-quiz-btn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon maroon">{{ icon_shield() }}</div>
+          <div>
+            <p class="panel-title">Admin account</p>
+            <p class="panel-sub">
+              You're signed in with a private, per-teacher admin account. The first-run setup
+              only creates one account — to add another teacher as admin, insert a row directly
+              into the <code>admins</code> table.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin_dashboard.js') }}"></script>
+{% endblock %}
